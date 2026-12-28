@@ -400,7 +400,7 @@ _spack() {
     then
         SPACK_COMPREPLY="--color -v --verbose -k --insecure -b --bootstrap -V --version -h --help -H --all-help -c --config -C --config-scope -e --env -D --env-dir -E --no-env --use-env-repo -d --debug -t --backtrace --pdb --timestamp -m --mock --print-shell-vars --stacktrace -l --enable-locks -L --disable-locks -p --profile --profile-file --sorted-profile --lines"
     else
-        SPACK_COMPREPLY="add arch audit blame bootstrap build-env buildcache cd change checksum ci clean commands compiler compilers concretize concretise config containerize containerise create debug deconcretize dependencies dependents deprecate dev-build develop diff docs edit env extensions external fetch find gc gpg graph help info install license list load location log-parse logs maintainers make-installer mark mirror module patch pkg providers pydoc python reindex remove rm repo resource restage solve spec stage style tags test test-env tutorial undevelop uninstall unit-test unload url verify versions view"
+        SPACK_COMPREPLY="add arch audit blame bootstrap build-env buildcache cd change checksum ci clean commands compiler compilers concretize concretise config containerize containerise create debug deconcretize dependencies dependents deprecate dev-build develop diff docs edit env extensions external fetch find gc gpg graph help info install license list load location log-parse logs maintainers make-installer mark mirror module patch pkg providers pydoc python reindex remove rm repo resource restage solve spec stack stage style tags test test-env tutorial undevelop uninstall unit-test unload url verify versions view"
     fi
 }
 
@@ -1928,6 +1928,40 @@ _spack_spec() {
     else
         _all_packages
     fi
+}
+
+_spack_stack() {
+    if $list_options
+    then
+        SPACK_COMPREPLY="-h --help"
+    else
+        SPACK_COMPREPLY="create setup-meta-modules check-preferred-compiler"
+    fi
+}
+
+_spack_stack_create() {
+    if $list_options
+    then
+        SPACK_COMPREPLY="-h --help"
+    else
+        SPACK_COMPREPLY="env ctr"
+    fi
+}
+
+_spack_stack_create_env() {
+    SPACK_COMPREPLY="-h --help --dir --name --template --upstream --site --prefix --modify-pkg --compiler --keep-all-compilers --treat-warnings-as-errors"
+}
+
+_spack_stack_create_ctr() {
+    SPACK_COMPREPLY="-h --help --container --specs --dir"
+}
+
+_spack_stack_setup_meta_modules() {
+    SPACK_COMPREPLY="-h --help"
+}
+
+_spack_stack_check_preferred_compiler() {
+    SPACK_COMPREPLY="-h --help"
 }
 
 _spack_stage() {
